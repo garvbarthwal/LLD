@@ -1,6 +1,7 @@
 #include<bits/stdc++.h>
 using namespace std;
 
+//Single Responsibity Princple (SRP)
 class Product{
     public:
     string name;
@@ -36,7 +37,6 @@ class ShoppingCart{
 };
 
 class ShoppingCartInvoice{
-    ShoppingCart* cart= new ShoppingCart();
     public:
     void printInvoice(ShoppingCart* cart){
         cout<<"Printing shopping cart Invoice:\n";

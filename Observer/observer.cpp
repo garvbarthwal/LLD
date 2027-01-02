@@ -67,6 +67,7 @@ class WeatherData: public Subject{
 class CurrentConditionDisplay:public Observer, public Display_Interface{
     protected: 
     float temp, humi, pres;
+    //here we are not inheriting the WeatherData becuase we are using the instance of it in the constructor to initialise the observer
     public:
     CurrentConditionDisplay(WeatherData& w){
         w.registerObserver(this);
@@ -85,11 +86,36 @@ class CurrentConditionDisplay:public Observer, public Display_Interface{
     }
 };
 
+class MinimumMaximiumTemperature: public Observer,public Display_Interface{
+    protected: 
+    float mintemp=2000, maxTemp=0.0f;
+    public:
+    MinimumMaximiumTemperature(WeatherData& w){
+        w.registerObserver(this);
+    }
+
+    void update(float temp, float humi, float pres){
+        if(mintemp >= temp){
+            mintemp=temp;
+        } 
+        if(maxTemp <= temp){
+            maxTemp=temp;
+        }
+
+        display();
+    }
+
+    void display(){
+        cout<<"Mini temp: "<<mintemp<<" Max temp: "<<maxTemp<<".\n";
+    }
+};
+
 int main() {
     WeatherData wd;
 
     CurrentConditionDisplay currentDisplay(wd);
-
+        
+    MinimumMaximiumTemperature minmax(wd);
     wd.setMeasurements(80.0, 65.0, 30.4);
     wd.setMeasurements(82.0, 70.0, 29.8);
     wd.setMeasurements(78.0, 90.0, 29.2);
